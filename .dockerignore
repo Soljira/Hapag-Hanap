@@ -1,0 +1,7 @@
+.git
+.vscode
+*.bak
+README.md
+# profile pictures uploaded during development are not part of the image
+images/uploads/*
+!images/uploads/.gitkeep

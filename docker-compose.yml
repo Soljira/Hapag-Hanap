@@ -1,0 +1,53 @@
+services:
+  web:
+    build: .
+    container_name: hapag-hanap-web
+    ports:
+      - "${WEB_PORT:-8090}:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: hapaghanap
+      DB_USER: hapag
+      DB_PASSWORD: ${DB_PASSWORD:-hapagpass}
+    volumes:
+      - uploads:/var/www/html/images/uploads      # keeps profile pictures between restarts
+      # For live editing while developing, also add:  - .:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11.4
+    container_name: hapag-hanap-db
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpass}
+      MARIADB_DATABASE: hapaghanap
+      MARIADB_USER: hapag
+      MARIADB_PASSWORD: ${DB_PASSWORD:-hapagpass}
+    volumes:
+      - db_data:/var/lib/mysql
+      # Runs on the first start only: schema.sql, then seed.sql (alphabetical order)
+      - ./database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  adminer:
+    image: adminer
+    container_name: hapag-hanap-adminer
+    ports:
+      - "${ADMINER_PORT:-8091}:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  uploads:

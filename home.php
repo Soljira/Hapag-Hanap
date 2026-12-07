@@ -99,7 +99,7 @@ else {
     // Regular HTML page rendering
     session_start();
     if (!isset($_SESSION['user'])) {
-        header('Location: login.php');
+        header('Location: index.php');
         exit();
     }
     
@@ -125,22 +125,12 @@ else {
     <link rel="stylesheet" href="css/home2.css">
     <link rel="icon" href="hapaglogo.jpg" type="image/ico">
     <script src='./js/home.js'></script>
+    <link rel="stylesheet" href="css/sidebar.css">
 </head>
 <body>
     <div class="container">
         <!-- Sidebar -->
-        <div class="sidebar">
-            <img src="hapaglogo.jpg" alt="Logo" class="logo">
-
-            <div class="icon-container">
-                <a href="./home.php"><img src="assets/icons/home.png" class="icon"></a>
-                <a href="./profile/profile.php"><img src="assets/icons/person.png" class="icon"></a>
-                <a href="./recipes/recipe-list.php"><img src="assets/icons/recipe.png" class="icon"></a>
-                <!-- <a href="./contact-us.php"><img src="assets/icons/phone.png" class="icon"></a> -->
-            </div>    
-
-            <a href="logout.php" class="exit-icon"><img src="assets/icons/exit.png" ></a>
-        </div>
+                <?php $base = ''; include __DIR__ . '/includes/sidebar.php'; ?>
         
         <!-- Left content: Ingredients and search -->
         <main class="content">

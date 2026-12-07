@@ -93,7 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
         ];
 
         $_SESSION['user'] = $user['email']; 
-        $_SESSION['user_id'] = $user['ID'];  // This is BERI  BERI IMPORTANT for favorites
+        $_SESSION['user_id'] = $user['id'] ?? $user['ID'];  // This is BERI  BERI IMPORTANT for favorites (works whether the column is `id` or `ID`)
 
         header('Location: home.php');
         exit();

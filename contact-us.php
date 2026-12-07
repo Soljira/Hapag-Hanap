@@ -14,49 +14,14 @@
             min-height: 100vh;
         }
         
-        .sidebar {
-            width: 60px;
-            background-color: #D16200;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-top: 10px;
-            position: fixed;
-            left: 0;
-            top: 0;
-            bottom: 0;
-        }
         
-        .icon-container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
         
-        .icon {
-            width: 20px;
-            height: 20px;
-            margin: 15px 0;
-            display: block;
-        }
         
-        .exit-icon {
-            width: 30px;
-            height: 30px;
-            margin-top: auto;
-            margin-bottom: 20px;
-            cursor: pointer;
-        }
         
-        .logo {
-            width: 40px;
-            height: 40px;
-            margin-bottom: 20px;
-        }
         
         .main-content {
             flex: 1;
-            margin-left: 60px; /* Same as sidebar width */
+            margin-left: var(--sidebar-width, 52px); /* sidebar width */
             display: flex;
             justify-content: center;
             align-items: center;
@@ -116,18 +81,10 @@
             margin-top: 10px;
         }
     </style>
+    <link rel="stylesheet" href="css/sidebar.css">
 </head>
 <body>
-    <div class="sidebar">
-        <img src="hapaglogo.jpg" alt="Logo" class="logo">
-        <div class="icon-container">
-            <a href="./home.php"><img src="assets/icons/home.png" class="icon"></a>
-            <a href="./profile/profile.php"><img src="assets/icons/person.png" class="icon"></a>
-            <a href="./recipes/recipe-list.php"><img src="assets/icons/recipe.png" class="icon"></a>
-            <a href="./contact-us.php"><img src="assets/icons/phone.png" class="icon"></a>
-        </div>    
-        <a href="logout.php" class="exit-icon"><img src="assets/icons/exit.png"></a>
-    </div>
+        <?php $base = ''; include __DIR__ . '/includes/sidebar.php'; ?>
 
     <div class="main-content">
         <div class="container">

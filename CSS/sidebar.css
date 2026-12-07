@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Shared sidebar - the orange navigation bar on every page.
+   Markup lives in includes/sidebar.php. Change the width here and every page follows.
+   ========================================================================== */
+:root {
+    --sidebar-width: 52px;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;                       /* full height on every page */
+    width: var(--sidebar-width);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0 18px;
+    background-color: #d16200;
+    z-index: 100;
+}
+
+.sidebar .logo {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 14px;
+    object-fit: cover;
+}
+
+.sidebar .icon-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+/* every button (page links and logout) is the same size */
+.sidebar .icon-container a,
+.sidebar .exit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    transition: background-color 0.15s;
+}
+
+.sidebar .icon-container a:hover,
+.sidebar .exit-icon:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.sidebar .icon,
+.sidebar .exit-icon img {
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    object-fit: contain;
+}
+
+/* logout sits at the bottom, the same distance from the edge on every page */
+.sidebar .exit-icon {
+    margin-top: auto;
+}
