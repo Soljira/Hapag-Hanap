@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/helpers.php';
 // First, determine if this is an API request or a page request
 $isApiRequest = ($_SERVER['REQUEST_METHOD'] === 'POST' && 
                  strpos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== false);
@@ -122,10 +123,10 @@ else {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hapag Hanap - Home</title>
-    <link rel="stylesheet" href="css/home2.css">
+    <link rel="stylesheet" href="<?= asset('css/home2.css', '') ?>">
     <link rel="icon" href="hapaglogo.jpg" type="image/ico">
     <script src='./js/home.js'></script>
-    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="<?= asset('css/sidebar.css', '') ?>">
 </head>
 <body>
     <div class="container">

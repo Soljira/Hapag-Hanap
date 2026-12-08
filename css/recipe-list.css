@@ -21,9 +21,8 @@ body {
 
 /* Main Content */
 .main-content {
-    margin-left: var(--sidebar-width, 52px); /* sidebar width */
     padding: 30px;
-    width: calc(100% - var(--sidebar-width, 52px));
+    width: 100%;
 }
 
 /* Header Styles */

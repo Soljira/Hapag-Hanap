@@ -16,7 +16,7 @@ body {
   
   
   .profile-section {
-    margin-left: calc(var(--sidebar-width, 52px) + 20px);
+    margin-left: 20px;
     padding: 20px;
     text-align: center;
   }

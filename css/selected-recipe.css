@@ -12,10 +12,10 @@ body {
             display: flex;
             flex-direction: row;
             justify-content: space-between;
-            width: calc(100% - var(--sidebar-width, 52px) - 40px);
+            width: calc(100% - 40px);
             max-width: 1200px;
             padding: 20px;
-            margin-left: calc(var(--sidebar-width, 52px) + 40px);
+            margin-left: 40px;
         }
         .left-section {
             width: 55%;

@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../includes/helpers.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,43 +17,8 @@
             height: 100vh;
             width: 100vw;
         }
-        .sidebar {
-            width: 60px;
-            background-color: #D16200;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-top: 10px;
-            height: 100vh;
-            position: fixed;
-            left: 0;
-            top: 0;
-        }
-        .icon-container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        .icon {
-            width: 20px;
-            height: 20px;
-            margin: 15px 0;
-            display: block;
-        }
-        .exit-icon {
-            width: 30px;
-            height: 30px;
-            margin-top: auto;
-            margin-bottom: 20px;
-            cursor: pointer;
-        }
-        .logo {
-            width: 40px;
-            height: 40px;
-            margin-bottom: 20px;
-        }
         .profile-section {
-            margin-left: 80px;
+            margin-left: 20px;
             padding: 20px;
             text-align: center;
         }
@@ -107,18 +73,10 @@
             color: #bbb;
         }
     </style>
+    <link rel="stylesheet" href="<?= asset('css/sidebar.css', '../') ?>">
 </head>
 <body>
-    <div class="sidebar">
-        <img src="../hapaglogo.jpg" class="logo">
-        <div class="icon-container">
-            <img src="../icons/home.png" class="icon">
-            <img src="../icons/person.png" class="icon">
-            <img src="../icons/recipe.png" class="icon">
-            <img src="../icons/phone.png" class="icon">
-        </div>
-        <img src="../icons/exit.png" alt="Logout" class="exit-icon">
-    </div>
+        <?php $base = '../'; include __DIR__ . '/../includes/sidebar.php'; ?>
     <div class="profile-section">
         <img src="../images/pfp.png" alt="Chef Clawdia" class="profile-pic">
         <i class="fa-solid fa-pen edit-icon"></i>

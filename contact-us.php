@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/includes/helpers.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,7 +22,6 @@
         
         .main-content {
             flex: 1;
-            margin-left: var(--sidebar-width, 52px); /* sidebar width */
             display: flex;
             justify-content: center;
             align-items: center;
@@ -81,7 +81,7 @@
             margin-top: 10px;
         }
     </style>
-    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="<?= asset('css/sidebar.css', '') ?>">
 </head>
 <body>
         <?php $base = ''; include __DIR__ . '/includes/sidebar.php'; ?>

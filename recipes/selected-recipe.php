@@ -1,14 +1,15 @@
 <?php
+require_once __DIR__ . '/../includes/helpers.php';
 session_start();
 
 if (!isset($_SESSION['user'])) {
-    header('Location: login.php');
+    header('Location: ../index.php');
     exit();
 }
 
 $recipe_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 if ($recipe_id <= 0) {
-    header('Location: home.php');
+    header('Location: ../home.php');
     exit();
 }
 
@@ -146,9 +147,12 @@ function getRecipeData($pdo, $recipe_id) {
 
 $recipe = getRecipeData($pdo, $recipe_id);
 if (!$recipe) {
-    header('Location: home.php');
+    header('Location: ../home.php');
     exit();
 }
+
+// A dish type can be both a category and a tag; show it only once
+$recipe['tags'] = array_values(array_diff($recipe['tags'], $recipe['categories']));
 ?>
 
 <!DOCTYPE html>
@@ -170,23 +174,15 @@ if (!$recipe) {
         }
     </style>
     <script src='../js/toggleFavorite.js'></script>
-    <link rel="stylesheet" href="../css/selected-recipe.css">
+    <link rel="stylesheet" href="<?= asset('css/selected-recipe.css', '../') ?>">
     <link rel="icon" href="../hapaglogo.jpg" type="image/ico">
 
+    <link rel="stylesheet" href="<?= asset('css/sidebar.css', '../') ?>">
 </head>
 <body>
 <div id="notification" class="notification"></div>
 
-    <div class="sidebar">
-        <img src="../hapaglogo.jpg" alt="Logo" class="logo">
-        <div class="icon-container">
-            <a href="../home.php"><img src="../assets/icons/home.png" class="icon"></a>
-            <a href="../profile/profile.php"><img src="../assets/icons/person.png" class="icon"></a>
-            <a href="../recipes/recipe-list.php"><img src="../assets/icons/recipe.png" class="icon"></a>
-            <!-- <a href="../contact-us.php"><img src="../assets/icons/phone.png" class="icon"></a> -->
-        </div>    
-        <a href="../logout.php" class="exit-icon"><img src="../assets/icons/exit.png"></a>
-    </div>
+        <?php $base = '../'; include __DIR__ . '/../includes/sidebar.php'; ?>
 
     <div class="recipe-container">
         <div class="left-section">

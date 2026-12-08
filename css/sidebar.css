@@ -65,3 +65,10 @@
 .sidebar .exit-icon {
     margin-top: auto;
 }
+
+/* Reserve room beside the fixed sidebar ONCE, for every page.
+   Pages no longer need their own sidebar-sized margins, and content can never slide underneath. */
+body {
+    box-sizing: border-box;
+    padding-left: var(--sidebar-width);
+}

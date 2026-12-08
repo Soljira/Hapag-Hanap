@@ -198,7 +198,7 @@ docker compose down -v          # stop and delete the database and uploaded pict
 ├── profile/             # profile, edit-profile, followers, following, submitted
 ├── js/                  # home.js, toggleFavorite.js, togglePasswordVisibility.js
 ├── css/                 # Page stylesheets (sidebar.css = the shared navigation bar) and background image
-├── includes/            # sidebar.php - the navigation bar shared by every page
+├── includes/            # sidebar.php (navigation bar shared by every page) and helpers.php (cache-busting asset links)
 ├── assets/images/       # Ingredient and category icons
 ├── images/uploads/      # User-uploaded profile pictures
 ├── database/            # schema.sql and seed.sql (loaded automatically by Docker)
@@ -215,8 +215,6 @@ docker compose down -v          # stop and delete the database and uploaded pict
 - **Followers, Following, and Submitted Recipes are UI mockups.** Those pages show fixed sample content and are not connected to the database yet. The "Edit profile" page (`edit-profile.php`) is also a mockup; real profile editing happens on the Profile page.
 - **Served from the site root.** Image paths such as `/assets/images/...` assume the app is not inside a sub-folder.
 - **Folder names are case-sensitive on Linux and in Docker.** All folders are lowercase (`css/`, `profile/`, `recipes/`) and every link in the code matches them exactly (for example `css/register.css`). Keep that capitalization when you add pages or links, or the styles and pages will fail to load in Docker even though they work on Windows.
-- **One image is missing** from the repository (`friedtilapia.png`, used only on the mockup Submitted Recipes page).
-- **Demo account and default passwords** are for local use only. See the security note in the Docker section.
 
 ---
 

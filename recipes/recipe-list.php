@@ -1,10 +1,11 @@
 <?php
+require_once __DIR__ . '/../includes/helpers.php';
 require_once '../dbconnect.php';
 require_once '../utils/queries.php';
 
 session_start();
 if (!isset($_SESSION['user'])) {
-    header('Location: ../login.php');
+    header('Location: ../index.php');
     exit();
 }
 
@@ -32,19 +33,12 @@ if ($selectedTag) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hapag Hanap - Recipes</title>
-    <link rel="stylesheet" href="../css/recipe-list.css"> 
+    <link rel="stylesheet" href="<?= asset('css/recipe-list.css', '../') ?>"> 
     <link rel="icon" href="../hapaglogo.jpg" type="image/ico">
+    <link rel="stylesheet" href="<?= asset('css/sidebar.css', '../') ?>">
 </head>
 <body>
-    <div class="sidebar">
-        <img src="../hapaglogo.jpg" class="logo">
-        <div class="icon-container">
-            <a href="../home.php"><img src="../assets/icons/home.png" class="icon"></a>
-            <a href="../profile/profile.php"><img src="../assets/icons/person.png" class="icon"></a>
-            <a href="../recipes/recipe-list.php"><img src="../assets/icons/recipe.png" class="icon"></a>
-        </div>    
-        <a href="../logout.php" class="exit-icon"><img src="../assets/icons/exit.png"></a>
-    </div>
+        <?php $base = '../'; include __DIR__ . '/../includes/sidebar.php'; ?>
     
     <div class="main-content">
         <header>

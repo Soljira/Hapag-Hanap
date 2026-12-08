@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../includes/helpers.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,43 +17,8 @@
             height: 100vh;
             width: 100vw;
         }
-        .sidebar {
-            width: 60px;
-            background-color: #D16200;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-top: 10px;
-            height: 100vh;
-            position: fixed;
-            left: 0;
-            top: 0;
-        }
-        .icon-container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        .icon {
-            width: 20px;
-            height: 20px;
-            margin: 15px 0;
-            display: block;
-        }
-        .exit-icon {
-            width: 30px;
-            height: 30px;
-            margin-top: auto;
-            margin-bottom: 20px;
-            cursor: pointer;
-        }
-        .logo {
-            width: 40px;
-            height: 40px;
-            margin-bottom: 20px;
-        }
         .profile-section {
-            margin-left: 80px;
+            margin-left: 20px;
             padding: 20px;
             text-align: center;
         }
@@ -189,18 +155,10 @@
             cursor: pointer;
         }
     </style>
+    <link rel="stylesheet" href="<?= asset('css/sidebar.css', '../') ?>">
 </head>
 <body>
-    <div class="sidebar">
-        <img src="../hapaglogo.jpg" class="logo">
-        <div class="icon-container">
-            <a href="../home.php"><img src="../assets/icons/home.png" class="icon"></a>
-            <a href="../profile/profile.php"><img src="../assets/icons/person.png" class="icon"></a>
-            <a href="../recipes/recipe-list.php"><img src="../assets/icons/recipe.png" class="icon"></a>
-            <a href="../contact-us.php"><img src="../assets/icons/phone.png" class="icon"></a>
-        </div>    
-
-    <a href="../logout.php" class="exit-icon"><img src="../assets/icons/exit.png"></a>
+        <?php $base = '../'; include __DIR__ . '/../includes/sidebar.php'; ?>
 
     <div class="profile-section">
         <div class="profile-container">
@@ -230,7 +188,7 @@
         </div>
 
         <div class="recipe-card">
-            <img src="../images/bananacue.png" alt="Bananacue" class="recipe-img">
+            <img src="../assets/images/bananacue.png" alt="Bananacue" class="recipe-img">
             <div class="recipe-details">
                 <span class="tag">Snack</span>
                 <h3>Bananacue <span class="star">⭐</span></h3>
